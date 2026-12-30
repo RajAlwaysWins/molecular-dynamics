@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="$description">
+<meta property="og:title" content="How much does a receptor open?">
+<meta property="og:description" content="$description">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>How much does a receptor open?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+<header>
+  <span class="kicker">Molecular dynamics</span>
+  <a href="$source_url">Zenodo archive ↗</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>How much does a receptor open?</h1>
+    <p>Proteins are three-dimensional machines. If their shape matters to what they do, how can we measure a change in shape without confusing it with a change in how we look at the protein?</p>
+  </div>
+  <aside class="facts" aria-label="Study facts">
+    $facts
+  </aside>
+</div>
+
+<section class="study-context">
+  <h2>What moves when the receptor changes shape?</h2>
+  <p>The A₂A receptor sits in the cell membrane and relays signals to the inside of the cell. Its protein chain crosses the membrane seven times. Each crossing forms a coil called a helix. When the receptor changes shape, the ends of those helices can shift, changing the space available to signaling partners inside the cell.</p>
+  <p>To put a number on that opening, I measured the distance between two points on the protein backbone, one on helix 3 and one on helix 6. The study follows those points through saved snapshots from published simulations of two starting shapes. Both shapes were held near their starting positions by restraints, which act like springs on the simulated atoms.</p>
+  <p>I wanted to check whether a simple distance tells the same story as a more involved measurement of movement. This matters when researchers compare simulated protein structures and need to know which conclusions depend on their analysis choices.</p>
+  <h3>Most of the opening was there at the start</h3>
+  <p class="finding">$finding</p>
+  <p>Read the first numeric column as the difference before the simulations and the second as the average difference during them. The numbers are close. The clearest conclusion is that these restrained runs preserved a difference the models already had.</p>
+  <table class="comparison-table">
+    <caption>Active-like minus inactive-like TM3–TM6 gap</caption>
+    <thead>
+      <tr><th scope="col">Dye at 225</th><th scope="col" class="num">Starting models</th><th scope="col" class="num">Run means</th></tr>
+    </thead>
+    <tbody>
+      $contrast_rows
+    </tbody>
+  </table>
+  <h3>How you line up the structures changes the answer</h3>
+  <p>Imagine laying the two shapes on top of each other. If you use helix 6 itself to help line them up, you can make part of its movement disappear from the comparison. I repeated the fit using a set of other helices as the reference for alignment. Root-mean-square deviation (RMSD) then summarizes how far the measured atoms on helix 6 sit from the corresponding atoms in the reference structure.</p>
+  <p id="alignment-finding" class="finding">$alignment_finding</p>
+  <p>The straight-line gap is measured within each structure, so turning the whole structure leaves it the same. Measuring where an entire helix sits relative to another structure takes a separate alignment step. For these runs, that step mattered more than which half I analyzed.</p>
+</section>
+
+<section>
+  <h2>Find the landmarks on the receptor</h2>
+  <p>The drawing looks at the receptor from the side. Follow the dashed line between R102 and E228 to see the opening measured in the table. The other dashed line connects the places where the study attached fluorescent dyes.</p>
+  $receptor_figure
+</section>
+
+<section>
+  <div class="head">
+    <h2>Inspect the measurements behind the result</h2>
+    <div class="controls" id="metric-controls" role="group" aria-label="Displayed metric" hidden>
+      $metric_buttons
+    </div>
+  </div>
+  <p class="note" id="metric-note" aria-live="polite">$default_description</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Run summary table">
+    <table id="summary-table">
+      <caption>Starting models and production run means (Å)</caption>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Dye arrangement</th>
+          <th scope="col" class="num">Runs</th>
+          <th scope="col" class="num">Starting model</th>
+          <th scope="col" class="num">Mean of run means</th>
+          <th scope="col" class="num">Lowest run mean</th>
+          <th scope="col" class="num">Highest run mean</th>
+        </tr>
+      </thead>
+      <tbody>$default_summary</tbody>
+    </table>
+  </div>
+  $distances_figure
+</section>
+
+<section>
+  <h2>Did the individual runs agree?</h2>
+  <p class="note">The three runs in each state and dye arrangement share starting coordinates. Each run used its own randomized velocities.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Individual run table">
+    <table id="replicate-table">
+      <caption>Per-run means and ranges (Å)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Run</th>
+          <th scope="col">State</th>
+          <th scope="col">Dye arrangement</th>
+          <th scope="col" class="num">Frames</th>
+          <th scope="col" class="num">Mean</th>
+          <th scope="col" class="num">SD</th>
+          <th scope="col" class="num">Min</th>
+          <th scope="col" class="num">Max</th>
+        </tr>
+      </thead>
+      <tbody>$default_replicates</tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>What changes when the analysis changes?</h2>
+  $sensitivity_figure
+  <details>
+    <summary>Show all window and alignment values</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Sensitivity checks table">
+      <table id="sensitivity-table">
+        <caption>Group means by saved-frame window (Å)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measurement</th>
+            <th scope="col">Window</th>
+            <th scope="col">Alignment</th>
+            <th scope="col">State</th>
+            <th scope="col">Dye arrangement</th>
+            <th scope="col" class="num">Mean</th>
+          </tr>
+        </thead>
+        <tbody>$sensitivity_rows</tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>From trajectory files to measurements</h2>
+  <ol class="caveats">$methods</ol>
+  <p>Start in the project folder with Python 3.12 and uv. The fetch step checks the public archive before extracting the matching structure and trajectory files. The loop audit checks how the backbone is traced across a missing stretch of the protein. The analysis then writes tables and figures, and the last command rebuilds this page from those results.</p>
+  <pre><code>uv sync --locked --python 3.12
+uv run --locked python fetch.py
+uv run --locked python -m audit_loop
+uv run --locked python -m analyze
+uv run --locked python site/build_site.py --strict
+uv run --locked python -m pytest -q</code></pre>
+  <p>The analysis uses MDAnalysis $mdanalysis_version. The <a href="../README.md">README</a> gives the residue selections, measurement units, and interpretation limits. The <a href="../analyze.py">analysis script</a> implements the measurements.</p>
+</section>
+
+<section>
+  <h2>How to read the comparison</h2>
+  <ul class="caveats">$caveats</ul>
+</section>
+
+<footer>
+  $links
+</footer>
+</main>
+$metric_templates
+<script src="app.js" defer></script>
+</body>
+</html>

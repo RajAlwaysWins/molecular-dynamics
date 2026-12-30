@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "Measuring two shapes of the human A2A receptor",
+    "kicker": "A molecular dynamics study",
+    "question": "How did the opening on the inside of the receptor differ between two starting shapes, and how much did the measurement depend on how the structures were aligned?",
+    "meta_description": "Compare two starting shapes of the human adenosine A2A receptor across 12 published molecular dynamics trajectories."
+  },
+  "source": {
+    "citation": "Maslov et al., Communications Biology 6, 362 (2023)",
+    "paper_doi": "10.1038/s42003-023-04727-z",
+    "paper_url": "https://doi.org/10.1038/s42003-023-04727-z",
+    "zenodo_doi": "10.5281/zenodo.7722845",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.7722845",
+    "license": "CC BY 4.0",
+    "archive_file": "MD_similations.zip"
+  },
+  "conditions": {
+    "receptor": "Human adenosine A2A receptor",
+    "ligand_present": false,
+    "states": [
+      {"id": "inactive", "label": "Inactive-like", "note": "Modeled from PDB 3PWH"},
+      {"id": "active", "label": "Active-like", "note": "Steered toward PDB 5G53 before production"}
+    ],
+    "dye_arrangements": [
+      {"id": "label1", "label": "Atto647N at 225", "detail": "Alexa488 at 310"},
+      {"id": "label2", "label": "Alexa488 at 225", "detail": "Atto647N at 310"}
+    ],
+    "expected_runs_per_state_per_arrangement": 3,
+    "expected_total_runs": 12
+  },
+  "facts": [
+    {"value": "12 runs", "label": "3 per starting shape and dye arrangement"},
+    {"value": "1,000 frames", "label": "per run in the public archive"}
+  ],
+  "copy": {
+    "intro": [
+      "The human adenosine A2A receptor carries signals across the cell membrane. A change in the spacing of helices on the inside of the cell can help describe how its shape differs between inactive-like and active-like structures.",
+      "Maslov and colleagues simulated two starting shapes with the receptor restrained near each one and two fluorescent dyes attached. I used their archived runs to measure the helix opening, the spacing of the dye attachment sites, and how far the intracellular end of helix 6 sat from an inactive-like reference."
+    ],
+    "methods": [
+      "Read the matching coordinate and trajectory files with MDAnalysis 2.11.0. Select Cα atoms by residue number to include the dye-modified residues, and check the trace for breaks after periodic reconstruction.",
+      "Measure the R102–E228 and 225–310 Cα distances directly. For TM6 RMSD, align each frame to the deposited inactive-like model with Atto647N at 225, then measure residues 224–236. Repeat with the full seven-helix fit and with TM1–4 and TM7 only.",
+      "Use each run as one observation. Compare the state means within each dye arrangement, using the full run and each 500-frame half. Index frames from zero. The deposit describes 1 ns per saved frame, while the XTC header encodes 0.1 ps increments."
+    ],
+    "caveats": [
+      "The active-like model was steered toward 5G53 before production. Both modeled states lack an orthosteric ligand or G protein. The differences characterize the two restrained ensembles.",
+      "The paper reports Cα position restraints. The deposited production settings instead select heavy-atom restraint files. The exact production restraint selection remains unresolved. The deposited start distances are shown alongside the run means, which stayed near those starting values.",
+      "The dye-site distance uses two backbone atoms. FRET depends on the dyes and their positions and orientations. The R102–E228 distance likewise measures backbone spacing rather than a side-chain contact.",
+      "The source models omit residues 212–223 and include two engineered dye attachment sites. The authors used a 450 K bath for the dyes to enhance their sampling.",
+      "The dye arrangements have different starting coordinates. Runs share preparation within each group, and frames within a run are correlated. The run ranges and half-run differences describe the available simulations."
+    ]
+  },
+  "assets": {
+    "receptor": {
+      "src": "assets/receptor.svg",
+      "alt": "Side view of the receptor with the extracellular end at the top, identifying R102 on TM3, E228 on TM6 and the two dye attachment sites.",
+      "caption": "Cα trace from the deposited inactive-like reference, shown side-on. The dashed lines connect measured residue pairs. The dark orange stretch marks the TM6 RMSD segment. The shaded band indicates the approximate membrane region."
+    },
+    "distances": {
+      "src": "assets/distances.svg",
+      "mobile_src": "assets/distances-mobile.svg",
+      "alt": "Run traces place both distances higher in the active-like ensembles for either dye arrangement. Solid, dashed and dotted lines identify the three runs.",
+      "caption": "Each trace shows one run against its zero-based saved-frame index, averaged in 25-frame blocks. The divider marks the two 500-frame halves."
+    },
+    "sensitivity": {
+      "src": "assets/sensitivity.svg",
+      "mobile_src": "assets/sensitivity-mobile.svg",
+      "alt": "Active-like minus inactive-like differences are positive in both dye arrangements. The TM6 RMSD contrast is larger with the core fit.",
+      "caption": "Each point contrasts the two states, averaging three run means per state. The windows use saved-frame indices 0–999, 0–499 and 500–999. Switching the fit changed the TM6 RMSD contrast more than switching the window."
+    }
+  },
+  "downloads": [
+    {"label": "Full-run measurements (CSV)", "href": "replicate_metrics.csv"},
+    {"label": "Per-run window checks (CSV)", "href": "replicate_windows.csv"},
+    {"label": "Group window summaries (CSV)", "href": "sensitivity.csv"},
+    {"label": "Starting-model geometry (CSV)", "href": "starting_geometry.csv"},
+    {"label": "Machine-readable results (JSON)", "href": "results.json"}
+  ],
+  "sources": [
+    {"label": "Maslov et al. 2023", "url": "https://doi.org/10.1038/s42003-023-04727-z"},
+    {"label": "Zenodo simulation archive", "url": "https://doi.org/10.5281/zenodo.7722845"},
+    {"label": "Data license (CC BY 4.0)", "url": "https://creativecommons.org/licenses/by/4.0/"}
+  ]
+}

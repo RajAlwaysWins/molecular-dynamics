@@ -1,0 +1,1191 @@
+{
+  "page": {
+    "title": "Measuring two shapes of the human A2A receptor",
+    "kicker": "A molecular dynamics study",
+    "question": "How did the opening on the inside of the receptor differ between two starting shapes, and how much did the measurement depend on how the structures were aligned?",
+    "meta_description": "Compare two starting shapes of the human adenosine A2A receptor across 12 published molecular dynamics trajectories."
+  },
+  "source": {
+    "citation": "Maslov et al., Communications Biology 6, 362 (2023)",
+    "paper_doi": "10.1038/s42003-023-04727-z",
+    "paper_url": "https://doi.org/10.1038/s42003-023-04727-z",
+    "zenodo_doi": "10.5281/zenodo.7722845",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.7722845",
+    "license": "CC BY 4.0",
+    "archive_file": "MD_similations.zip",
+    "archive_md5": "09ed2d660dcb22e8da81389cb29122c7"
+  },
+  "conditions": {
+    "receptor": "Human adenosine A2A receptor",
+    "ligand_present": false,
+    "states": [
+      {
+        "id": "inactive",
+        "label": "Inactive-like",
+        "note": "Modeled from PDB 3PWH"
+      },
+      {
+        "id": "active",
+        "label": "Active-like",
+        "note": "Steered toward PDB 5G53 before production"
+      }
+    ],
+    "dye_arrangements": [
+      {
+        "id": "label1",
+        "label": "Atto647N at 225",
+        "detail": "Alexa488 at 310"
+      },
+      {
+        "id": "label2",
+        "label": "Alexa488 at 225",
+        "detail": "Atto647N at 310"
+      }
+    ],
+    "expected_runs_per_state_per_arrangement": 3,
+    "expected_total_runs": 12
+  },
+  "facts": [
+    {
+      "value": "12 runs",
+      "label": "3 per starting shape and dye arrangement"
+    },
+    {
+      "value": "1,000 frames",
+      "label": "per run in the public archive"
+    }
+  ],
+  "copy": {
+    "intro": [
+      "The human adenosine A2A receptor carries signals across the cell membrane. A change in the spacing of helices on the inside of the cell can help describe how its shape differs between inactive-like and active-like structures.",
+      "Maslov and colleagues simulated two starting shapes with the receptor restrained near each one and two fluorescent dyes attached. I used their archived runs to measure the helix opening, the spacing of the dye attachment sites, and how far the intracellular end of helix 6 sat from an inactive-like reference."
+    ],
+    "methods": [
+      "Read the matching coordinate and trajectory files with MDAnalysis 2.11.0. Select Cα atoms by residue number to include the dye-modified residues, and check the trace for breaks after periodic reconstruction.",
+      "Measure the R102–E228 and 225–310 Cα distances directly. For TM6 RMSD, align each frame to the deposited inactive-like model with Atto647N at 225, then measure residues 224–236. Repeat with the full seven-helix fit and with TM1–4 and TM7 only.",
+      "Use each run as one observation. Compare the state means within each dye arrangement, using the full run and each 500-frame half. Index frames from zero. The deposit describes 1 ns per saved frame, while the XTC header encodes 0.1 ps increments."
+    ],
+    "caveats": [
+      "The active-like model was steered toward 5G53 before production. Both modeled states lack an orthosteric ligand or G protein. The differences characterize the two restrained ensembles.",
+      "The paper reports Cα position restraints. The deposited production settings instead select heavy-atom restraint files. The exact production restraint selection remains unresolved. The deposited start distances are shown alongside the run means, which stayed near those starting values.",
+      "The dye-site distance uses two backbone atoms. FRET depends on the dyes and their positions and orientations. The R102–E228 distance likewise measures backbone spacing rather than a side-chain contact.",
+      "The source models omit residues 212–223 and include two engineered dye attachment sites. The authors used a 450 K bath for the dyes to enhance their sampling.",
+      "The dye arrangements have different starting coordinates. Runs share preparation within each group, and frames within a run are correlated. The run ranges and half-run differences describe the available simulations."
+    ],
+    "finding": "The TM3–TM6 gap averaged 8.96 Å wider in the active-like runs with Atto647N at residue 225 and 9.65 Å wider with Alexa488 at 225. The deposited starting models already showed most of that difference."
+  },
+  "assets": {
+    "receptor": {
+      "src": "assets/receptor.svg",
+      "alt": "Side view of the receptor with the extracellular end at the top, identifying R102 on TM3, E228 on TM6 and the two dye attachment sites.",
+      "caption": "Cα trace from the deposited inactive-like reference, shown side-on. The dashed lines connect measured residue pairs. The dark orange stretch marks the TM6 RMSD segment. The shaded band indicates the approximate membrane region."
+    },
+    "distances": {
+      "src": "assets/distances.svg",
+      "mobile_src": "assets/distances-mobile.svg",
+      "alt": "Run traces place both distances higher in the active-like ensembles for either dye arrangement. Solid, dashed and dotted lines identify the three runs.",
+      "caption": "Each trace shows one run against its zero-based saved-frame index, averaged in 25-frame blocks. The divider marks the two 500-frame halves."
+    },
+    "sensitivity": {
+      "src": "assets/sensitivity.svg",
+      "mobile_src": "assets/sensitivity-mobile.svg",
+      "alt": "Active-like minus inactive-like differences are positive in both dye arrangements. The TM6 RMSD contrast is larger with the core fit.",
+      "caption": "Each point contrasts the two states, averaging three run means per state. The windows use saved-frame indices 0–999, 0–499 and 500–999. Switching the fit changed the TM6 RMSD contrast more than switching the window."
+    }
+  },
+  "downloads": [
+    {
+      "label": "Full-run measurements (CSV)",
+      "href": "replicate_metrics.csv"
+    },
+    {
+      "label": "Per-run window checks (CSV)",
+      "href": "replicate_windows.csv"
+    },
+    {
+      "label": "Group window summaries (CSV)",
+      "href": "sensitivity.csv"
+    },
+    {
+      "label": "Starting-model geometry (CSV)",
+      "href": "starting_geometry.csv"
+    },
+    {
+      "label": "Machine-readable results (JSON)",
+      "href": "results.json"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Maslov et al. 2023",
+      "url": "https://doi.org/10.1038/s42003-023-04727-z"
+    },
+    {
+      "label": "Zenodo simulation archive",
+      "url": "https://doi.org/10.5281/zenodo.7722845"
+    },
+    {
+      "label": "Data license (CC BY 4.0)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "status": "ready",
+  "replicates": [
+    {
+      "run_id": "label1-inactive-1",
+      "state": "inactive",
+      "arrangement": "label1",
+      "replicate": 1,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 8.579191923049382,
+          "sd": 0.39687945404260033,
+          "min": 7.362690096464255,
+          "max": 10.061960595500526
+        },
+        "c225_c310": {
+          "mean": 41.82082863337744,
+          "sd": 0.42963533271539267,
+          "min": 40.57963478303835,
+          "max": 43.081661119171926
+        },
+        "tm6_rmsd_tm": {
+          "mean": 1.0259474136085855,
+          "sd": 0.14893778412325442,
+          "min": 0.5792187683847781,
+          "max": 1.5203347698378926
+        },
+        "tm6_rmsd_alt": {
+          "mean": 1.0969123734076218,
+          "sd": 0.1619992046838176,
+          "min": 0.5948791512613352,
+          "max": 1.7070290009448945
+        }
+      }
+    },
+    {
+      "run_id": "label1-inactive-2",
+      "state": "inactive",
+      "arrangement": "label1",
+      "replicate": 2,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 8.644066634915513,
+          "sd": 0.38804774231959743,
+          "min": 7.512184139575736,
+          "max": 10.204181566179988
+        },
+        "c225_c310": {
+          "mean": 42.01290074014366,
+          "sd": 0.4832837656570856,
+          "min": 40.38695776918445,
+          "max": 43.636516041205375
+        },
+        "tm6_rmsd_tm": {
+          "mean": 0.8286938872688673,
+          "sd": 0.14616209237066732,
+          "min": 4.71361697230383e-06,
+          "max": 1.3249943688333583
+        },
+        "tm6_rmsd_alt": {
+          "mean": 0.8716502161038996,
+          "sd": 0.15640192438115177,
+          "min": 4.820623458740396e-06,
+          "max": 1.465482948834724
+        }
+      }
+    },
+    {
+      "run_id": "label1-inactive-3",
+      "state": "inactive",
+      "arrangement": "label1",
+      "replicate": 3,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 8.5781625823131,
+          "sd": 0.40143521121254583,
+          "min": 7.391920726634439,
+          "max": 9.821778032427346
+        },
+        "c225_c310": {
+          "mean": 41.98156934767805,
+          "sd": 0.5125488587678166,
+          "min": 40.2500832142607,
+          "max": 43.745653409221376
+        },
+        "tm6_rmsd_tm": {
+          "mean": 0.9194764269574487,
+          "sd": 0.16476357616781942,
+          "min": 0.47415894623936145,
+          "max": 1.4285512663856306
+        },
+        "tm6_rmsd_alt": {
+          "mean": 0.9662293839414232,
+          "sd": 0.18040742207645763,
+          "min": 0.5216359858382401,
+          "max": 1.5392826329502787
+        }
+      }
+    },
+    {
+      "run_id": "label1-active-1",
+      "state": "active",
+      "arrangement": "label1",
+      "replicate": 1,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.539416735828826,
+          "sd": 0.35181147362118576,
+          "min": 16.376197604442353,
+          "max": 18.638745005113798
+        },
+        "c225_c310": {
+          "mean": 45.281429801755486,
+          "sd": 0.5457851620059723,
+          "min": 43.52609279575811,
+          "max": 46.81073804200596
+        },
+        "tm6_rmsd_tm": {
+          "mean": 8.004828222376892,
+          "sd": 0.13266300012994248,
+          "min": 7.533696659452074,
+          "max": 8.425316337997122
+        },
+        "tm6_rmsd_alt": {
+          "mean": 11.271399112690458,
+          "sd": 0.18174168563732526,
+          "min": 10.575739957591793,
+          "max": 11.86162471950014
+        }
+      }
+    },
+    {
+      "run_id": "label1-active-2",
+      "state": "active",
+      "arrangement": "label1",
+      "replicate": 2,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.54128640698624,
+          "sd": 0.3719283003732045,
+          "min": 16.269067494609924,
+          "max": 18.94421616214113
+        },
+        "c225_c310": {
+          "mean": 45.22093252373095,
+          "sd": 0.5287178948720702,
+          "min": 43.60840814790043,
+          "max": 46.96318497466054
+        },
+        "tm6_rmsd_tm": {
+          "mean": 7.991752834149345,
+          "sd": 0.13418381554884654,
+          "min": 7.590937665203247,
+          "max": 8.416496183933363
+        },
+        "tm6_rmsd_alt": {
+          "mean": 11.274421495999981,
+          "sd": 0.1841793746464872,
+          "min": 10.642789043996954,
+          "max": 11.804588780248036
+        }
+      }
+    },
+    {
+      "run_id": "label1-active-3",
+      "state": "active",
+      "arrangement": "label1",
+      "replicate": 3,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.586491742679634,
+          "sd": 0.4066961000657477,
+          "min": 15.947384491099772,
+          "max": 18.912883888034912
+        },
+        "c225_c310": {
+          "mean": 45.28795918505409,
+          "sd": 0.48395393919540936,
+          "min": 44.04761407379385,
+          "max": 46.75468082242781
+        },
+        "tm6_rmsd_tm": {
+          "mean": 7.982737862292997,
+          "sd": 0.13051289745378014,
+          "min": 7.529937261816886,
+          "max": 8.356646975966246
+        },
+        "tm6_rmsd_alt": {
+          "mean": 11.253256410597295,
+          "sd": 0.17733277895618957,
+          "min": 10.622001553333517,
+          "max": 11.83499691434866
+        }
+      }
+    },
+    {
+      "run_id": "label2-inactive-1",
+      "state": "inactive",
+      "arrangement": "label2",
+      "replicate": 1,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 7.973086424855921,
+          "sd": 0.3684285959516405,
+          "min": 6.818187610182011,
+          "max": 9.326871614295099
+        },
+        "c225_c310": {
+          "mean": 41.801335309208895,
+          "sd": 0.46421119168665376,
+          "min": 40.64910405504986,
+          "max": 43.30153569172524
+        },
+        "tm6_rmsd_tm": {
+          "mean": 1.3441848741542157,
+          "sd": 0.13816545786290665,
+          "min": 0.923937469288228,
+          "max": 1.8830150263974068
+        },
+        "tm6_rmsd_alt": {
+          "mean": 1.4146878540459278,
+          "sd": 0.14912914627135257,
+          "min": 0.94192236595488,
+          "max": 1.9766897815149154
+        }
+      }
+    },
+    {
+      "run_id": "label2-inactive-2",
+      "state": "inactive",
+      "arrangement": "label2",
+      "replicate": 2,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 7.965448583506203,
+          "sd": 0.37851634242228194,
+          "min": 6.907607537013075,
+          "max": 9.41747902588684
+        },
+        "c225_c310": {
+          "mean": 41.886534160449116,
+          "sd": 0.524535905545779,
+          "min": 40.5105090720691,
+          "max": 43.53303118839205
+        },
+        "tm6_rmsd_tm": {
+          "mean": 1.3469023766873796,
+          "sd": 0.13370801199364812,
+          "min": 0.8444797414622685,
+          "max": 1.7687616081540827
+        },
+        "tm6_rmsd_alt": {
+          "mean": 1.419174594745119,
+          "sd": 0.14199631754509612,
+          "min": 0.8687720016832524,
+          "max": 1.907147281621357
+        }
+      }
+    },
+    {
+      "run_id": "label2-inactive-3",
+      "state": "inactive",
+      "arrangement": "label2",
+      "replicate": 3,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 7.974880982819852,
+          "sd": 0.36591799926098306,
+          "min": 6.692824678642916,
+          "max": 9.341976599156249
+        },
+        "c225_c310": {
+          "mean": 41.82100277074527,
+          "sd": 0.46558998512273747,
+          "min": 40.65737618592706,
+          "max": 43.604215369612895
+        },
+        "tm6_rmsd_tm": {
+          "mean": 1.3403893220289584,
+          "sd": 0.13618921587753802,
+          "min": 0.937857875589997,
+          "max": 1.79169196495816
+        },
+        "tm6_rmsd_alt": {
+          "mean": 1.4120215867583716,
+          "sd": 0.1436436619942096,
+          "min": 0.9732230516991303,
+          "max": 1.9238488483711038
+        }
+      }
+    },
+    {
+      "run_id": "label2-active-1",
+      "state": "active",
+      "arrangement": "label2",
+      "replicate": 1,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.643664273226722,
+          "sd": 0.3986707939594355,
+          "min": 16.20333760671519,
+          "max": 18.973913563863572
+        },
+        "c225_c310": {
+          "mean": 46.14317591637812,
+          "sd": 0.4093882977633366,
+          "min": 44.72698145425096,
+          "max": 47.21720863467703
+        },
+        "tm6_rmsd_tm": {
+          "mean": 7.267920491200113,
+          "sd": 0.12666505813296083,
+          "min": 6.810845442334232,
+          "max": 7.666595095570087
+        },
+        "tm6_rmsd_alt": {
+          "mean": 10.208719803526284,
+          "sd": 0.1727124566286523,
+          "min": 9.625044685824996,
+          "max": 10.77682694821388
+        }
+      }
+    },
+    {
+      "run_id": "label2-active-2",
+      "state": "active",
+      "arrangement": "label2",
+      "replicate": 2,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.653395905651177,
+          "sd": 0.4250664757292947,
+          "min": 16.406055330598214,
+          "max": 19.077936249651263
+        },
+        "c225_c310": {
+          "mean": 46.06337398320621,
+          "sd": 0.4480305953865098,
+          "min": 44.600769237590285,
+          "max": 47.45933671721751
+        },
+        "tm6_rmsd_tm": {
+          "mean": 7.264438889072205,
+          "sd": 0.12535193722418297,
+          "min": 6.9127196131201245,
+          "max": 7.630078944174641
+        },
+        "tm6_rmsd_alt": {
+          "mean": 10.208400648396546,
+          "sd": 0.1709269672822093,
+          "min": 9.706732203771857,
+          "max": 10.792818817998317
+        }
+      }
+    },
+    {
+      "run_id": "label2-active-3",
+      "state": "active",
+      "arrangement": "label2",
+      "replicate": 3,
+      "n_frames": 1000,
+      "metrics": {
+        "r102_e228": {
+          "mean": 17.566472676400693,
+          "sd": 0.42642240036034007,
+          "min": 16.35609450248726,
+          "max": 19.041143554358957
+        },
+        "c225_c310": {
+          "mean": 46.14820287074872,
+          "sd": 0.394538085354867,
+          "min": 44.703994820654884,
+          "max": 47.66373974408907
+        },
+        "tm6_rmsd_tm": {
+          "mean": 7.276772318025633,
+          "sd": 0.12913844044412193,
+          "min": 6.872323720784221,
+          "max": 7.667306741727839
+        },
+        "tm6_rmsd_alt": {
+          "mean": 10.22182470855768,
+          "sd": 0.17394109800196986,
+          "min": 9.757767625781065,
+          "max": 10.755896107865288
+        }
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "metric": "r102_e228",
+      "state": "inactive",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 8.600473713425998,
+      "min_of_means": 8.5781625823131,
+      "max_of_means": 8.644066634915513
+    },
+    {
+      "metric": "c225_c310",
+      "state": "inactive",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 41.93843290706638,
+      "min_of_means": 41.82082863337744,
+      "max_of_means": 42.01290074014366
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "state": "inactive",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 0.9247059092783004,
+      "min_of_means": 0.8286938872688673,
+      "max_of_means": 1.0259474136085855
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "state": "inactive",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 0.9782639911509815,
+      "min_of_means": 0.8716502161038996,
+      "max_of_means": 1.0969123734076218
+    },
+    {
+      "metric": "r102_e228",
+      "state": "active",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 17.555731628498233,
+      "min_of_means": 17.539416735828826,
+      "max_of_means": 17.586491742679634
+    },
+    {
+      "metric": "c225_c310",
+      "state": "active",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 45.263440503513515,
+      "min_of_means": 45.22093252373095,
+      "max_of_means": 45.28795918505409
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "state": "active",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 7.993106306273078,
+      "min_of_means": 7.982737862292997,
+      "max_of_means": 8.004828222376892
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "state": "active",
+      "arrangement": "label1",
+      "n": 3,
+      "mean_of_means": 11.266359006429246,
+      "min_of_means": 11.253256410597295,
+      "max_of_means": 11.274421495999981
+    },
+    {
+      "metric": "r102_e228",
+      "state": "inactive",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 7.9711386637273245,
+      "min_of_means": 7.965448583506203,
+      "max_of_means": 7.974880982819852
+    },
+    {
+      "metric": "c225_c310",
+      "state": "inactive",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 41.83629074680109,
+      "min_of_means": 41.801335309208895,
+      "max_of_means": 41.886534160449116
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "state": "inactive",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 1.3438255242901844,
+      "min_of_means": 1.3403893220289584,
+      "max_of_means": 1.3469023766873796
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "state": "inactive",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 1.4152946785164728,
+      "min_of_means": 1.4120215867583716,
+      "max_of_means": 1.419174594745119
+    },
+    {
+      "metric": "r102_e228",
+      "state": "active",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 17.6211776184262,
+      "min_of_means": 17.566472676400693,
+      "max_of_means": 17.653395905651177
+    },
+    {
+      "metric": "c225_c310",
+      "state": "active",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 46.11825092344435,
+      "min_of_means": 46.06337398320621,
+      "max_of_means": 46.14820287074872
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "state": "active",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 7.269710566099317,
+      "min_of_means": 7.264438889072205,
+      "max_of_means": 7.276772318025633
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "state": "active",
+      "arrangement": "label2",
+      "n": 3,
+      "mean_of_means": 10.21298172016017,
+      "min_of_means": 10.208400648396546,
+      "max_of_means": 10.22182470855768
+    }
+  ],
+  "sensitivity": [
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 8.600473713425998
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 8.578572508044568
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 8.622374918807429
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 41.93843290706638
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 41.88792909055469
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 41.988936723578064
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–999",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 0.9247059092783004
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–499",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 0.9484992266585444
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 500–999",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 0.9009125918980566
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 0.9782639911509815
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–499",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 1.0076552908987775
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 500–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "inactive",
+      "mean": 0.9488726914031859
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 17.555731628498233
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 17.571430748806304
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 17.540032508190162
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 45.263440503513515
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 45.26380047466952
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 45.2630805323575
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–999",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 7.993106306273078
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–499",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 7.998657896572613
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 500–999",
+      "alignment": "Seven helices",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 7.987554715973544
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 11.266359006429246
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–499",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 11.272528630852966
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 500–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label1",
+      "state": "active",
+      "mean": 11.260189382005523
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 7.9711386637273245
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 7.981164536604211
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 7.961112790850439
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 41.83629074680109
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 41.85392713450144
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 41.81865435910075
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–999",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.3438255242901844
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–499",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.3418643266905825
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 500–999",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.3457867218897868
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.4152946785164728
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–499",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.4132120553072063
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 500–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "inactive",
+      "mean": 1.417377301725739
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 17.6211776184262
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 17.642646136713328
+    },
+    {
+      "metric": "r102_e228",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 17.599709100139066
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 46.11825092344435
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 0–499",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 46.03851111517225
+    },
+    {
+      "metric": "c225_c310",
+      "window": "Frames 500–999",
+      "alignment": "None",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 46.19799073171646
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–999",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 7.269710566099317
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 0–499",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 7.268987235652794
+    },
+    {
+      "metric": "tm6_rmsd_tm",
+      "window": "Frames 500–999",
+      "alignment": "Seven helices",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 7.27043389654584
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 10.21298172016017
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 0–499",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 10.212768531504475
+    },
+    {
+      "metric": "tm6_rmsd_alt",
+      "window": "Frames 500–999",
+      "alignment": "TM1–4 and TM7",
+      "arrangement": "label2",
+      "state": "active",
+      "mean": 10.213194908815865
+    }
+  ],
+  "starting_geometry": [
+    {
+      "arrangement": "label1",
+      "state": "inactive",
+      "metric": "r102_e228",
+      "value": 8.706977891233382
+    },
+    {
+      "arrangement": "label1",
+      "state": "inactive",
+      "metric": "c225_c310",
+      "value": 41.67610608330705
+    },
+    {
+      "arrangement": "label1",
+      "state": "inactive",
+      "metric": "tm6_rmsd_tm",
+      "value": 6.162103233862034e-15
+    },
+    {
+      "arrangement": "label1",
+      "state": "inactive",
+      "metric": "tm6_rmsd_alt",
+      "value": 7.607567529741685e-15
+    },
+    {
+      "arrangement": "label1",
+      "state": "active",
+      "metric": "r102_e228",
+      "value": 17.393919721646565
+    },
+    {
+      "arrangement": "label1",
+      "state": "active",
+      "metric": "c225_c310",
+      "value": 45.12726500368993
+    },
+    {
+      "arrangement": "label1",
+      "state": "active",
+      "metric": "tm6_rmsd_tm",
+      "value": 7.80993323906212
+    },
+    {
+      "arrangement": "label1",
+      "state": "active",
+      "metric": "tm6_rmsd_alt",
+      "value": 11.028540229672318
+    },
+    {
+      "arrangement": "label2",
+      "state": "inactive",
+      "metric": "r102_e228",
+      "value": 7.864692484283109
+    },
+    {
+      "arrangement": "label2",
+      "state": "inactive",
+      "metric": "c225_c310",
+      "value": 41.34391786442354
+    },
+    {
+      "arrangement": "label2",
+      "state": "inactive",
+      "metric": "tm6_rmsd_tm",
+      "value": 1.2950499085601388
+    },
+    {
+      "arrangement": "label2",
+      "state": "inactive",
+      "metric": "tm6_rmsd_alt",
+      "value": 1.3721442228263572
+    },
+    {
+      "arrangement": "label2",
+      "state": "active",
+      "metric": "r102_e228",
+      "value": 17.32571802982559
+    },
+    {
+      "arrangement": "label2",
+      "state": "active",
+      "metric": "c225_c310",
+      "value": 45.96837649486892
+    },
+    {
+      "arrangement": "label2",
+      "state": "active",
+      "metric": "tm6_rmsd_tm",
+      "value": 7.176894825765768
+    },
+    {
+      "arrangement": "label2",
+      "state": "active",
+      "metric": "tm6_rmsd_alt",
+      "value": 10.054031946262905
+    }
+  ],
+  "metrics": [
+    {
+      "id": "r102_e228",
+      "label": "R102–E228 Cα distance",
+      "unit": "Å",
+      "description": "Intracellular TM3–TM6 spacing.",
+      "primary": true
+    },
+    {
+      "id": "c225_c310",
+      "label": "225–310 Cα distance",
+      "unit": "Å",
+      "description": "Backbone separation of the two label attachment sites.",
+      "primary": false
+    },
+    {
+      "id": "tm6_rmsd_tm",
+      "label": "TM6 RMSD · seven-helix fit",
+      "unit": "Å",
+      "description": "Cα RMSD for residues 224–236 after fitting all seven TM masks.",
+      "primary": false
+    },
+    {
+      "id": "tm6_rmsd_alt",
+      "label": "TM6 RMSD · core fit",
+      "unit": "Å",
+      "description": "Same RMSD after fitting TM1–TM4 and TM7.",
+      "primary": false
+    }
+  ]
+}

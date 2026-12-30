@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two starting shapes of the human adenosine A2A receptor across 12 published molecular dynamics trajectories.">
+<meta property="og:title" content="How much does a receptor open?">
+<meta property="og:description" content="Compare two starting shapes of the human adenosine A2A receptor across 12 published molecular dynamics trajectories.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>How much does a receptor open?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+<header>
+  <span class="kicker">Molecular dynamics</span>
+  <a href="https://doi.org/10.5281/zenodo.7722845">Zenodo archive ↗</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>How much does a receptor open?</h1>
+    <p>Proteins are three-dimensional machines. If their shape matters to what they do, how can we measure a change in shape without confusing it with a change in how we look at the protein?</p>
+  </div>
+  <aside class="facts" aria-label="Study facts">
+    <strong>12 runs</strong><p>3 per starting shape and dye arrangement</p><hr><strong>1,000 frames</strong><p>per run in the public archive</p>
+  </aside>
+</div>
+
+<section class="study-context">
+  <h2>What moves when the receptor changes shape?</h2>
+  <p>The A₂A receptor sits in the cell membrane and relays signals to the inside of the cell. Its protein chain crosses the membrane seven times. Each crossing forms a coil called a helix. When the receptor changes shape, the ends of those helices can shift, changing the space available to signaling partners inside the cell.</p>
+  <p>To put a number on that opening, I measured the distance between two points on the protein backbone, one on helix 3 and one on helix 6. The study follows those points through saved snapshots from published simulations of two starting shapes. Both shapes were held near their starting positions by restraints, which act like springs on the simulated atoms.</p>
+  <p>I wanted to check whether a simple distance tells the same story as a more involved measurement of movement. This matters when researchers compare simulated protein structures and need to know which conclusions depend on their analysis choices.</p>
+  <h3>Most of the opening was there at the start</h3>
+  <p class="finding">The TM3–TM6 gap averaged 8.96 Å wider in the active-like runs with Atto647N at residue 225 and 9.65 Å wider with Alexa488 at 225. The deposited starting models already showed most of that difference.</p>
+  <p>Read the first numeric column as the difference before the simulations and the second as the average difference during them. The numbers are close. The clearest conclusion is that these restrained runs preserved a difference the models already had.</p>
+  <table class="comparison-table">
+    <caption>Active-like minus inactive-like TM3–TM6 gap</caption>
+    <thead>
+      <tr><th scope="col">Dye at 225</th><th scope="col" class="num">Starting models</th><th scope="col" class="num">Run means</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Atto647N</td><td class="num">+8.69 Å</td><td class="num">+8.96 Å</td></tr>
+<tr><td>Alexa488</td><td class="num">+9.46 Å</td><td class="num">+9.65 Å</td></tr>
+    </tbody>
+  </table>
+  <h3>How you line up the structures changes the answer</h3>
+  <p>Imagine laying the two shapes on top of each other. If you use helix 6 itself to help line them up, you can make part of its movement disappear from the comparison. I repeated the fit using a set of other helices as the reference for alignment. Root-mean-square deviation (RMSD) then summarizes how far the measured atoms on helix 6 sit from the corresponding atoms in the reference structure.</p>
+  <p id="alignment-finding" class="finding">Fitting TM1–4 and TM7 (the core fit) increased the active-like minus inactive-like TM6 RMSD contrast by 3.22 Å with Atto647N at 225 and 2.87 Å with Alexa488 at 225, compared with the seven-helix fit. Across both fits and dye arrangements, switching between the two 500-frame halves changed that contrast by at most 0.05 Å.</p>
+  <p>The straight-line gap is measured within each structure, so turning the whole structure leaves it the same. Measuring where an entire helix sits relative to another structure takes a separate alignment step. For these runs, that step mattered more than which half I analyzed.</p>
+</section>
+
+<section>
+  <h2>Find the landmarks on the receptor</h2>
+  <p>The drawing looks at the receptor from the side. Follow the dashed line between R102 and E228 to see the opening measured in the table. The other dashed line connects the places where the study attached fluorescent dyes.</p>
+  <figure class="figure" id="figure-receptor"><img src="assets/receptor.svg" alt="Side view of the receptor with the extracellular end at the top, identifying R102 on TM3, E228 on TM6 and the two dye attachment sites."><figcaption>Cα trace from the deposited inactive-like reference, shown side-on. The dashed lines connect measured residue pairs. The dark orange stretch marks the TM6 RMSD segment. The shaded band indicates the approximate membrane region. <a class="figure-link" href="assets/receptor.svg" aria-label="Open full-size receptor figure">Open full-size figure</a></figcaption></figure>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Inspect the measurements behind the result</h2>
+    <div class="controls" id="metric-controls" role="group" aria-label="Displayed metric" hidden>
+      <button type="button" data-metric="r102_e228" aria-pressed="true">R102–E228 Cα distance</button>
+<button type="button" data-metric="c225_c310" aria-pressed="false">225–310 Cα distance</button>
+<button type="button" data-metric="tm6_rmsd_tm" aria-pressed="false">TM6 RMSD · seven-helix fit</button>
+<button type="button" data-metric="tm6_rmsd_alt" aria-pressed="false">TM6 RMSD · core fit</button>
+    </div>
+  </div>
+  <p class="note" id="metric-note" aria-live="polite">Intracellular TM3–TM6 spacing.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Run summary table">
+    <table id="summary-table">
+      <caption>Starting models and production run means (Å)</caption>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Dye arrangement</th>
+          <th scope="col" class="num">Runs</th>
+          <th scope="col" class="num">Starting model</th>
+          <th scope="col" class="num">Mean of run means</th>
+          <th scope="col" class="num">Lowest run mean</th>
+          <th scope="col" class="num">Highest run mean</th>
+        </tr>
+      </thead>
+      <tbody><tr><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">8.707</td><td class="num">8.600</td><td class="num">8.578</td><td class="num">8.644</td></tr>
+<tr><td>Active-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">17.394</td><td class="num">17.556</td><td class="num">17.539</td><td class="num">17.586</td></tr>
+<tr><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">7.865</td><td class="num">7.971</td><td class="num">7.965</td><td class="num">7.975</td></tr>
+<tr><td>Active-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">17.326</td><td class="num">17.621</td><td class="num">17.566</td><td class="num">17.653</td></tr></tbody>
+    </table>
+  </div>
+  <figure class="figure" id="figure-distances"><picture><source media="(max-width: 620px)" srcset="assets/distances-mobile.svg"><img src="assets/distances.svg" alt="Run traces place both distances higher in the active-like ensembles for either dye arrangement. Solid, dashed and dotted lines identify the three runs."></picture><figcaption>Each trace shows one run against its zero-based saved-frame index, averaged in 25-frame blocks. The divider marks the two 500-frame halves. <a class="figure-link" href="assets/distances.svg" aria-label="Open full-size distances figure">Open full-size figure</a></figcaption></figure>
+</section>
+
+<section>
+  <h2>Did the individual runs agree?</h2>
+  <p class="note">The three runs in each state and dye arrangement share starting coordinates. Each run used its own randomized velocities.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Individual run table">
+    <table id="replicate-table">
+      <caption>Per-run means and ranges (Å)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Run</th>
+          <th scope="col">State</th>
+          <th scope="col">Dye arrangement</th>
+          <th scope="col" class="num">Frames</th>
+          <th scope="col" class="num">Mean</th>
+          <th scope="col" class="num">SD</th>
+          <th scope="col" class="num">Min</th>
+          <th scope="col" class="num">Max</th>
+        </tr>
+      </thead>
+      <tbody><tr><th scope="row" aria-label="Run 1, Inactive-like, Atto647N at 225">1</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.579</td><td class="num">0.397</td><td class="num">7.363</td><td class="num">10.062</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Atto647N at 225">2</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.644</td><td class="num">0.388</td><td class="num">7.512</td><td class="num">10.204</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Atto647N at 225">3</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.578</td><td class="num">0.401</td><td class="num">7.392</td><td class="num">9.822</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Atto647N at 225">1</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.539</td><td class="num">0.352</td><td class="num">16.376</td><td class="num">18.639</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Atto647N at 225">2</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.541</td><td class="num">0.372</td><td class="num">16.269</td><td class="num">18.944</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Atto647N at 225">3</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.586</td><td class="num">0.407</td><td class="num">15.947</td><td class="num">18.913</td></tr>
+<tr><th scope="row" aria-label="Run 1, Inactive-like, Alexa488 at 225">1</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.973</td><td class="num">0.368</td><td class="num">6.818</td><td class="num">9.327</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Alexa488 at 225">2</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.965</td><td class="num">0.379</td><td class="num">6.908</td><td class="num">9.417</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Alexa488 at 225">3</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.975</td><td class="num">0.366</td><td class="num">6.693</td><td class="num">9.342</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Alexa488 at 225">1</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.644</td><td class="num">0.399</td><td class="num">16.203</td><td class="num">18.974</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Alexa488 at 225">2</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.653</td><td class="num">0.425</td><td class="num">16.406</td><td class="num">19.078</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Alexa488 at 225">3</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.566</td><td class="num">0.426</td><td class="num">16.356</td><td class="num">19.041</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>What changes when the analysis changes?</h2>
+  <figure class="figure" id="figure-sensitivity"><picture><source media="(max-width: 620px)" srcset="assets/sensitivity-mobile.svg"><img src="assets/sensitivity.svg" alt="Active-like minus inactive-like differences are positive in both dye arrangements. The TM6 RMSD contrast is larger with the core fit."></picture><figcaption>Each point contrasts the two states, averaging three run means per state. The windows use saved-frame indices 0–999, 0–499 and 500–999. Switching the fit changed the TM6 RMSD contrast more than switching the window. <a class="figure-link" href="assets/sensitivity.svg" aria-label="Open full-size sensitivity figure">Open full-size figure</a></figcaption></figure>
+  <details>
+    <summary>Show all window and alignment values</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Sensitivity checks table">
+      <table id="sensitivity-table">
+        <caption>Group means by saved-frame window (Å)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measurement</th>
+            <th scope="col">Window</th>
+            <th scope="col">Alignment</th>
+            <th scope="col">State</th>
+            <th scope="col">Dye arrangement</th>
+            <th scope="col" class="num">Mean</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>R102–E228 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">8.600</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">8.579</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">8.622</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">41.938</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">41.888</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">41.989</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–999</td><td>Seven helices</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">0.925</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–499</td><td>Seven helices</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">0.948</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 500–999</td><td>Seven helices</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">0.901</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–999</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">0.978</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–499</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1.008</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 500–999</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">0.949</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">17.556</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">17.571</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">17.540</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">45.263</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">45.264</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">45.263</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–999</td><td>Seven helices</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">7.993</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–499</td><td>Seven helices</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">7.999</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 500–999</td><td>Seven helices</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">7.988</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–999</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">11.266</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–499</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">11.273</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 500–999</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Atto647N at 225</td><td class="num">11.260</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">7.971</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">7.981</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">7.961</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">41.836</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">41.854</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">41.819</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–999</td><td>Seven helices</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.344</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–499</td><td>Seven helices</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.342</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 500–999</td><td>Seven helices</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.346</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–999</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.415</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–499</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.413</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 500–999</td><td>TM1–4 and TM7</td><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1.417</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">17.621</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">17.643</td></tr>
+<tr><td>R102–E228 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">17.600</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–999</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">46.118</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 0–499</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">46.039</td></tr>
+<tr><td>225–310 Cα distance</td><td>Frames 500–999</td><td>None</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">46.198</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–999</td><td>Seven helices</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">7.270</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 0–499</td><td>Seven helices</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">7.269</td></tr>
+<tr><td>TM6 RMSD · seven-helix fit</td><td>Frames 500–999</td><td>Seven helices</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">7.270</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–999</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">10.213</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 0–499</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">10.213</td></tr>
+<tr><td>TM6 RMSD · core fit</td><td>Frames 500–999</td><td>TM1–4 and TM7</td><td>Active-like</td><td>Alexa488 at 225</td><td class="num">10.213</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>From trajectory files to measurements</h2>
+  <ol class="caveats"><li>Read the matching coordinate and trajectory files with MDAnalysis 2.11.0. Select Cα atoms by residue number to include the dye-modified residues, and check the trace for breaks after periodic reconstruction.</li>
+<li>Measure the R102–E228 and 225–310 Cα distances directly. For TM6 RMSD, align each frame to the deposited inactive-like model with Atto647N at 225, then measure residues 224–236. Repeat with the full seven-helix fit and with TM1–4 and TM7 only.</li>
+<li>Use each run as one observation. Compare the state means within each dye arrangement, using the full run and each 500-frame half. Index frames from zero. The deposit describes 1 ns per saved frame, while the XTC header encodes 0.1 ps increments.</li></ol>
+  <p>Start in the project folder with Python 3.12 and uv. The fetch step checks the public archive before extracting the matching structure and trajectory files. The loop audit checks how the backbone is traced across a missing stretch of the protein. The analysis then writes tables and figures, and the last command rebuilds this page from those results.</p>
+  <pre><code>uv sync --locked --python 3.12
+uv run --locked python fetch.py
+uv run --locked python -m audit_loop
+uv run --locked python -m analyze
+uv run --locked python site/build_site.py --strict
+uv run --locked python -m pytest -q</code></pre>
+  <p>The analysis uses MDAnalysis 2.11.0. The <a href="../README.md">README</a> gives the residue selections, measurement units, and interpretation limits. The <a href="../analyze.py">analysis script</a> implements the measurements.</p>
+</section>
+
+<section>
+  <h2>How to read the comparison</h2>
+  <ul class="caveats"><li>The active-like model was steered toward 5G53 before production. Both modeled states lack an orthosteric ligand or G protein. The differences characterize the two restrained ensembles.</li>
+<li>The paper reports Cα position restraints. The deposited production settings instead select heavy-atom restraint files. The exact production restraint selection remains unresolved. The deposited start distances are shown alongside the run means, which stayed near those starting values.</li>
+<li>The dye-site distance uses two backbone atoms. FRET depends on the dyes and their positions and orientations. The R102–E228 distance likewise measures backbone spacing rather than a side-chain contact.</li>
+<li>The source models omit residues 212–223 and include two engineered dye attachment sites. The authors used a 450 K bath for the dyes to enhance their sampling.</li>
+<li>The dye arrangements have different starting coordinates. Runs share preparation within each group, and frames within a run are correlated. The run ranges and half-run differences describe the available simulations.</li></ul>
+</section>
+
+<footer>
+  <a href="replicate_metrics.csv">Full-run measurements (CSV)</a>
+<a href="replicate_windows.csv">Per-run window checks (CSV)</a>
+<a href="sensitivity.csv">Group window summaries (CSV)</a>
+<a href="starting_geometry.csv">Starting-model geometry (CSV)</a>
+<a href="results.json">Machine-readable results (JSON)</a>
+<a href="https://doi.org/10.1038/s42003-023-04727-z">Maslov et al. 2023</a>
+<a href="https://doi.org/10.5281/zenodo.7722845">Zenodo simulation archive</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">Data license (CC BY 4.0)</a>
+</footer>
+</main>
+<template id="metric-r102_e228">
+<p>Intracellular TM3–TM6 spacing.</p>
+<table><tbody><tr><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">8.707</td><td class="num">8.600</td><td class="num">8.578</td><td class="num">8.644</td></tr>
+<tr><td>Active-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">17.394</td><td class="num">17.556</td><td class="num">17.539</td><td class="num">17.586</td></tr>
+<tr><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">7.865</td><td class="num">7.971</td><td class="num">7.965</td><td class="num">7.975</td></tr>
+<tr><td>Active-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">17.326</td><td class="num">17.621</td><td class="num">17.566</td><td class="num">17.653</td></tr></tbody></table>
+<table><tbody><tr><th scope="row" aria-label="Run 1, Inactive-like, Atto647N at 225">1</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.579</td><td class="num">0.397</td><td class="num">7.363</td><td class="num">10.062</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Atto647N at 225">2</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.644</td><td class="num">0.388</td><td class="num">7.512</td><td class="num">10.204</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Atto647N at 225">3</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.578</td><td class="num">0.401</td><td class="num">7.392</td><td class="num">9.822</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Atto647N at 225">1</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.539</td><td class="num">0.352</td><td class="num">16.376</td><td class="num">18.639</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Atto647N at 225">2</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.541</td><td class="num">0.372</td><td class="num">16.269</td><td class="num">18.944</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Atto647N at 225">3</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">17.586</td><td class="num">0.407</td><td class="num">15.947</td><td class="num">18.913</td></tr>
+<tr><th scope="row" aria-label="Run 1, Inactive-like, Alexa488 at 225">1</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.973</td><td class="num">0.368</td><td class="num">6.818</td><td class="num">9.327</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Alexa488 at 225">2</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.965</td><td class="num">0.379</td><td class="num">6.908</td><td class="num">9.417</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Alexa488 at 225">3</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.975</td><td class="num">0.366</td><td class="num">6.693</td><td class="num">9.342</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Alexa488 at 225">1</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.644</td><td class="num">0.399</td><td class="num">16.203</td><td class="num">18.974</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Alexa488 at 225">2</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.653</td><td class="num">0.425</td><td class="num">16.406</td><td class="num">19.078</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Alexa488 at 225">3</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">17.566</td><td class="num">0.426</td><td class="num">16.356</td><td class="num">19.041</td></tr></tbody></table>
+</template>
+<template id="metric-c225_c310">
+<p>Backbone separation of the two label attachment sites.</p>
+<table><tbody><tr><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">41.676</td><td class="num">41.938</td><td class="num">41.821</td><td class="num">42.013</td></tr>
+<tr><td>Active-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">45.127</td><td class="num">45.263</td><td class="num">45.221</td><td class="num">45.288</td></tr>
+<tr><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">41.344</td><td class="num">41.836</td><td class="num">41.801</td><td class="num">41.887</td></tr>
+<tr><td>Active-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">45.968</td><td class="num">46.118</td><td class="num">46.063</td><td class="num">46.148</td></tr></tbody></table>
+<table><tbody><tr><th scope="row" aria-label="Run 1, Inactive-like, Atto647N at 225">1</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">41.821</td><td class="num">0.430</td><td class="num">40.580</td><td class="num">43.082</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Atto647N at 225">2</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">42.013</td><td class="num">0.483</td><td class="num">40.387</td><td class="num">43.637</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Atto647N at 225">3</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">41.982</td><td class="num">0.513</td><td class="num">40.250</td><td class="num">43.746</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Atto647N at 225">1</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">45.281</td><td class="num">0.546</td><td class="num">43.526</td><td class="num">46.811</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Atto647N at 225">2</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">45.221</td><td class="num">0.529</td><td class="num">43.608</td><td class="num">46.963</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Atto647N at 225">3</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">45.288</td><td class="num">0.484</td><td class="num">44.048</td><td class="num">46.755</td></tr>
+<tr><th scope="row" aria-label="Run 1, Inactive-like, Alexa488 at 225">1</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">41.801</td><td class="num">0.464</td><td class="num">40.649</td><td class="num">43.302</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Alexa488 at 225">2</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">41.887</td><td class="num">0.525</td><td class="num">40.511</td><td class="num">43.533</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Alexa488 at 225">3</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">41.821</td><td class="num">0.466</td><td class="num">40.657</td><td class="num">43.604</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Alexa488 at 225">1</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">46.143</td><td class="num">0.409</td><td class="num">44.727</td><td class="num">47.217</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Alexa488 at 225">2</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">46.063</td><td class="num">0.448</td><td class="num">44.601</td><td class="num">47.459</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Alexa488 at 225">3</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">46.148</td><td class="num">0.395</td><td class="num">44.704</td><td class="num">47.664</td></tr></tbody></table>
+</template>
+<template id="metric-tm6_rmsd_tm">
+<p>Cα RMSD for residues 224–236 after fitting all seven TM masks.</p>
+<table><tbody><tr><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">0.000</td><td class="num">0.925</td><td class="num">0.829</td><td class="num">1.026</td></tr>
+<tr><td>Active-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">7.810</td><td class="num">7.993</td><td class="num">7.983</td><td class="num">8.005</td></tr>
+<tr><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">1.295</td><td class="num">1.344</td><td class="num">1.340</td><td class="num">1.347</td></tr>
+<tr><td>Active-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">7.177</td><td class="num">7.270</td><td class="num">7.264</td><td class="num">7.277</td></tr></tbody></table>
+<table><tbody><tr><th scope="row" aria-label="Run 1, Inactive-like, Atto647N at 225">1</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">1.026</td><td class="num">0.149</td><td class="num">0.579</td><td class="num">1.520</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Atto647N at 225">2</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">0.829</td><td class="num">0.146</td><td class="num">0.000</td><td class="num">1.325</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Atto647N at 225">3</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">0.919</td><td class="num">0.165</td><td class="num">0.474</td><td class="num">1.429</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Atto647N at 225">1</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">8.005</td><td class="num">0.133</td><td class="num">7.534</td><td class="num">8.425</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Atto647N at 225">2</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">7.992</td><td class="num">0.134</td><td class="num">7.591</td><td class="num">8.416</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Atto647N at 225">3</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">7.983</td><td class="num">0.131</td><td class="num">7.530</td><td class="num">8.357</td></tr>
+<tr><th scope="row" aria-label="Run 1, Inactive-like, Alexa488 at 225">1</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.344</td><td class="num">0.138</td><td class="num">0.924</td><td class="num">1.883</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Alexa488 at 225">2</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.347</td><td class="num">0.134</td><td class="num">0.844</td><td class="num">1.769</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Alexa488 at 225">3</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.340</td><td class="num">0.136</td><td class="num">0.938</td><td class="num">1.792</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Alexa488 at 225">1</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.268</td><td class="num">0.127</td><td class="num">6.811</td><td class="num">7.667</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Alexa488 at 225">2</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.264</td><td class="num">0.125</td><td class="num">6.913</td><td class="num">7.630</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Alexa488 at 225">3</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">7.277</td><td class="num">0.129</td><td class="num">6.872</td><td class="num">7.667</td></tr></tbody></table>
+</template>
+<template id="metric-tm6_rmsd_alt">
+<p>Same RMSD after fitting TM1–TM4 and TM7.</p>
+<table><tbody><tr><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">0.000</td><td class="num">0.978</td><td class="num">0.872</td><td class="num">1.097</td></tr>
+<tr><td>Active-like</td><td>Atto647N at 225</td><td class="num">3</td><td class="num">11.029</td><td class="num">11.266</td><td class="num">11.253</td><td class="num">11.274</td></tr>
+<tr><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">1.372</td><td class="num">1.415</td><td class="num">1.412</td><td class="num">1.419</td></tr>
+<tr><td>Active-like</td><td>Alexa488 at 225</td><td class="num">3</td><td class="num">10.054</td><td class="num">10.213</td><td class="num">10.208</td><td class="num">10.222</td></tr></tbody></table>
+<table><tbody><tr><th scope="row" aria-label="Run 1, Inactive-like, Atto647N at 225">1</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">1.097</td><td class="num">0.162</td><td class="num">0.595</td><td class="num">1.707</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Atto647N at 225">2</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">0.872</td><td class="num">0.156</td><td class="num">0.000</td><td class="num">1.465</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Atto647N at 225">3</th><td>Inactive-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">0.966</td><td class="num">0.180</td><td class="num">0.522</td><td class="num">1.539</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Atto647N at 225">1</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">11.271</td><td class="num">0.182</td><td class="num">10.576</td><td class="num">11.862</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Atto647N at 225">2</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">11.274</td><td class="num">0.184</td><td class="num">10.643</td><td class="num">11.805</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Atto647N at 225">3</th><td>Active-like</td><td>Atto647N at 225</td><td class="num">1000</td><td class="num">11.253</td><td class="num">0.177</td><td class="num">10.622</td><td class="num">11.835</td></tr>
+<tr><th scope="row" aria-label="Run 1, Inactive-like, Alexa488 at 225">1</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.415</td><td class="num">0.149</td><td class="num">0.942</td><td class="num">1.977</td></tr>
+<tr><th scope="row" aria-label="Run 2, Inactive-like, Alexa488 at 225">2</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.419</td><td class="num">0.142</td><td class="num">0.869</td><td class="num">1.907</td></tr>
+<tr><th scope="row" aria-label="Run 3, Inactive-like, Alexa488 at 225">3</th><td>Inactive-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">1.412</td><td class="num">0.144</td><td class="num">0.973</td><td class="num">1.924</td></tr>
+<tr><th scope="row" aria-label="Run 1, Active-like, Alexa488 at 225">1</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">10.209</td><td class="num">0.173</td><td class="num">9.625</td><td class="num">10.777</td></tr>
+<tr><th scope="row" aria-label="Run 2, Active-like, Alexa488 at 225">2</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">10.208</td><td class="num">0.171</td><td class="num">9.707</td><td class="num">10.793</td></tr>
+<tr><th scope="row" aria-label="Run 3, Active-like, Alexa488 at 225">3</th><td>Active-like</td><td>Alexa488 at 225</td><td class="num">1000</td><td class="num">10.222</td><td class="num">0.174</td><td class="num">9.758</td><td class="num">10.756</td></tr></tbody></table>
+</template>
+<script src="app.js" defer></script>
+</body>
+</html>

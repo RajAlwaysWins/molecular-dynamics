@@ -1,0 +1,49 @@
+metric,window,alignment,arrangement,state,mean
+r102_e228,Frames 0–999,None,label1,inactive,8.600473713425998
+r102_e228,Frames 0–499,None,label1,inactive,8.578572508044568
+r102_e228,Frames 500–999,None,label1,inactive,8.622374918807429
+c225_c310,Frames 0–999,None,label1,inactive,41.93843290706638
+c225_c310,Frames 0–499,None,label1,inactive,41.88792909055469
+c225_c310,Frames 500–999,None,label1,inactive,41.988936723578064
+tm6_rmsd_tm,Frames 0–999,Seven helices,label1,inactive,0.9247059092783004
+tm6_rmsd_tm,Frames 0–499,Seven helices,label1,inactive,0.9484992266585444
+tm6_rmsd_tm,Frames 500–999,Seven helices,label1,inactive,0.9009125918980566
+tm6_rmsd_alt,Frames 0–999,TM1–4 and TM7,label1,inactive,0.9782639911509815
+tm6_rmsd_alt,Frames 0–499,TM1–4 and TM7,label1,inactive,1.0076552908987775
+tm6_rmsd_alt,Frames 500–999,TM1–4 and TM7,label1,inactive,0.9488726914031859
+r102_e228,Frames 0–999,None,label1,active,17.555731628498233
+r102_e228,Frames 0–499,None,label1,active,17.571430748806304
+r102_e228,Frames 500–999,None,label1,active,17.540032508190162
+c225_c310,Frames 0–999,None,label1,active,45.263440503513515
+c225_c310,Frames 0–499,None,label1,active,45.26380047466952
+c225_c310,Frames 500–999,None,label1,active,45.2630805323575
+tm6_rmsd_tm,Frames 0–999,Seven helices,label1,active,7.993106306273078
+tm6_rmsd_tm,Frames 0–499,Seven helices,label1,active,7.998657896572613
+tm6_rmsd_tm,Frames 500–999,Seven helices,label1,active,7.987554715973544
+tm6_rmsd_alt,Frames 0–999,TM1–4 and TM7,label1,active,11.266359006429246
+tm6_rmsd_alt,Frames 0–499,TM1–4 and TM7,label1,active,11.272528630852966
+tm6_rmsd_alt,Frames 500–999,TM1–4 and TM7,label1,active,11.260189382005523
+r102_e228,Frames 0–999,None,label2,inactive,7.9711386637273245
+r102_e228,Frames 0–499,None,label2,inactive,7.981164536604211
+r102_e228,Frames 500–999,None,label2,inactive,7.961112790850439
+c225_c310,Frames 0–999,None,label2,inactive,41.83629074680109
+c225_c310,Frames 0–499,None,label2,inactive,41.85392713450144
+c225_c310,Frames 500–999,None,label2,inactive,41.81865435910075
+tm6_rmsd_tm,Frames 0–999,Seven helices,label2,inactive,1.3438255242901844
+tm6_rmsd_tm,Frames 0–499,Seven helices,label2,inactive,1.3418643266905825
+tm6_rmsd_tm,Frames 500–999,Seven helices,label2,inactive,1.3457867218897868
+tm6_rmsd_alt,Frames 0–999,TM1–4 and TM7,label2,inactive,1.4152946785164728
+tm6_rmsd_alt,Frames 0–499,TM1–4 and TM7,label2,inactive,1.4132120553072063
+tm6_rmsd_alt,Frames 500–999,TM1–4 and TM7,label2,inactive,1.417377301725739
+r102_e228,Frames 0–999,None,label2,active,17.6211776184262
+r102_e228,Frames 0–499,None,label2,active,17.642646136713328
+r102_e228,Frames 500–999,None,label2,active,17.599709100139066
+c225_c310,Frames 0–999,None,label2,active,46.11825092344435
+c225_c310,Frames 0–499,None,label2,active,46.03851111517225
+c225_c310,Frames 500–999,None,label2,active,46.19799073171646
+tm6_rmsd_tm,Frames 0–999,Seven helices,label2,active,7.269710566099317
+tm6_rmsd_tm,Frames 0–499,Seven helices,label2,active,7.268987235652794
+tm6_rmsd_tm,Frames 500–999,Seven helices,label2,active,7.27043389654584
+tm6_rmsd_alt,Frames 0–999,TM1–4 and TM7,label2,active,10.21298172016017
+tm6_rmsd_alt,Frames 0–499,TM1–4 and TM7,label2,active,10.212768531504475
+tm6_rmsd_alt,Frames 500–999,TM1–4 and TM7,label2,active,10.213194908815865

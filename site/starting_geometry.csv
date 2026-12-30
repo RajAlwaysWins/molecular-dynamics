@@ -1,0 +1,17 @@
+arrangement,state,metric,value
+label1,inactive,r102_e228,8.706977891233382
+label1,inactive,c225_c310,41.67610608330705
+label1,inactive,tm6_rmsd_tm,6.162103233862034e-15
+label1,inactive,tm6_rmsd_alt,7.607567529741685e-15
+label1,active,r102_e228,17.393919721646565
+label1,active,c225_c310,45.12726500368993
+label1,active,tm6_rmsd_tm,7.80993323906212
+label1,active,tm6_rmsd_alt,11.028540229672318
+label2,inactive,r102_e228,7.864692484283109
+label2,inactive,c225_c310,41.34391786442354
+label2,inactive,tm6_rmsd_tm,1.2950499085601388
+label2,inactive,tm6_rmsd_alt,1.3721442228263572
+label2,active,r102_e228,17.32571802982559
+label2,active,c225_c310,45.96837649486892
+label2,active,tm6_rmsd_tm,7.176894825765768
+label2,active,tm6_rmsd_alt,10.054031946262905
